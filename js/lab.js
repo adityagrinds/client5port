@@ -140,7 +140,7 @@
       const hi = h * 0.22, lo = h * 0.78;
       ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(0, lo); ctx.lineTo(w, lo); ctx.stroke();
-      ctx.strokeStyle = '#c8ff3e'; ctx.lineWidth = 2 * d; ctx.shadowColor = '#c8ff3e'; ctx.shadowBlur = 8 * d;
+      ctx.strokeStyle = '#ff5a1f'; ctx.lineWidth = 2 * d; ctx.shadowColor = '#ff5a1f'; ctx.shadowBlur = 8 * d;
       ctx.beginPath();
       const off = phase % period;
       for (let x = -period; x < w + period; x += period) {

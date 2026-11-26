@@ -18,7 +18,7 @@ window.PROJECTS = [
     short: 'Sound-based object detection with a trigger distance you dial in by hand.',
     tags: ['Arduino UNO', 'HC-SR04', 'Potentiometer', 'C++'],
     cover: 'assets/img/proximity-on.jpg',
-    accent: '#c8ff3e',
+    accent: '#ff5a1f',
     desc: 'A guard post made of sound. The HC-SR04 fires ultrasonic pings and times the echo to work out how far away things are. A potentiometer sets the alarm boundary on the fly — cross it and the alert LED snaps on. Both numbers stream live to the Serial Monitor for tuning.',
     steps: [
       ['Pulse', 'TRIG pin fires a 10 µs burst of 40 kHz ultrasound.'],
@@ -68,7 +68,7 @@ void loop() {
     short: 'A tape measure with no tape — distance from echo time, logged live.',
     tags: ['HC-SR04', 'Serial Monitor', 'Time-of-flight'],
     cover: 'assets/img/ultrasonic-setup.jpg',
-    accent: '#5ad1ff',
+    accent: '#5eead4',
     desc: 'The groundwork behind the Sentinel. Echo time from the HC-SR04 is converted into centimetres and printed continuously over serial at 9600 baud — used to calibrate the sensor and learn where its range and accuracy start to fall off.',
     steps: [
       ['Trigger', 'Send a clean 10 µs HIGH pulse to the TRIG pin.'],
@@ -111,7 +111,7 @@ void loop() {
     short: 'Rotate the pot, sculpt the glow — analog in, PWM out.',
     tags: ['Analog Read', 'PWM', 'Potentiometer'],
     cover: 'assets/img/dimmer-side.jpg',
-    accent: '#c8ff3e',
+    accent: '#ff5a1f',
     desc: 'The potentiometer works as a voltage divider into the UNO\'s 10-bit ADC. That 0–1023 value is scaled to an 8-bit PWM duty cycle, so brightness tracks the knob smoothly — the exact idea behind fan regulators and motor speed controllers.',
     steps: [
       ['Divide', 'Potentiometer splits 5 V into a variable voltage.'],
@@ -180,7 +180,7 @@ void loop() {
     short: 'Module in, light out — the shortest path from sensing to reacting.',
     tags: ['Digital Input', 'Sensor Module', 'Arduino UNO'],
     cover: 'assets/video/sensor-trigger.jpg',
-    accent: '#5ad1ff',
+    accent: '#5eead4',
     desc: 'A 4-pin sensor module is wired directly to the UNO. The board continuously reads the module\'s output and switches the on-board LED on pin 13 whenever the sensor is triggered — a minimal, wire-only build to understand digital inputs.',
     steps: [
       ['Power', 'Module powered from the UNO\'s 5 V and GND rails.'],
@@ -212,7 +212,7 @@ void loop() {
     short: 'An Android calculator assembled entirely from logic blocks.',
     tags: ['MIT App Inventor', 'Android', 'Block Logic'],
     cover: 'assets/img/calculator.jpg',
-    accent: '#2bd94a',
+    accent: '#a78bfa',
     desc: 'A four-function Android calculator built in MIT App Inventor. Two text boxes take the numbers, four buttons run addition, subtraction, multiplication and division, and a label shows the result — all logic assembled with event-driven blocks.',
     steps: [
       ['Design', 'Screen1 laid out with 2 TextBoxes, a Label and 4 Buttons.'],

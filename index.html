@@ -3,162 +3,189 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Mayank Sheoran — Mechanical Engineering · Builder</title>
-  <meta name="description" content="Mayank Sheoran — B.Tech Mechanical Engineering, Manav Rachna University. Sensors, embedded builds, apps and machines." />
-  <meta name="theme-color" content="#06080d" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c8ff3e'/%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='24' fill='%2306080d'%3EMS%3C/text%3E%3C/svg%3E" />
+  <title>Saransh Panchal — Mechanical Engineering · Builder</title>
+  <meta name="description" content="Saransh Panchal — B.Tech Mechanical Engineering, Manav Rachna University. Sensors, embedded builds, apps and machines." />
+  <meta name="theme-color" content="#08080a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5a1f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='26' fill='%2308080a'%3ESP%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,100..900&family=DM+Sans:opsz,wght@9..40,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800;900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="is-loading">
 
-  <!-- ============ PRELOADER ============ -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="pre-panel pre-top"></div>
-    <div class="pre-panel pre-bot"></div>
-    <div class="pre-inner">
-      <div class="pre-meta mono"><span>MS · TF-26</span><span>Engine start sequence</span></div>
-      <div class="pre-count"><span id="preCount">000</span><i>N1</i></div>
-      <div class="pre-bar"><span id="preBar"></span></div>
-      <div class="pre-meta mono"><span id="preStatus">Bleed air open</span><span>MRU · Mech</span></div>
+  <!-- ============ LOADER: the name fills up as the site loads ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-cols"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loader-stage">
+      <p class="mono loader-top"><span>Portfolio · 2026</span><span id="loaderStatus">Calibrating</span></p>
+      <div class="loader-name">
+        <div class="ln-row" id="lnRow1"></div>
+        <div class="ln-row" id="lnRow2"></div>
+      </div>
+      <p class="mono loader-bot"><span>Roll</span><b id="loaderRoll">2K26MEU01SN001</b><span>B.Tech · ME</span></p>
     </div>
   </div>
 
   <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bg-grid" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
 
-  <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label">OPEN</span></div></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-txt">View</span></div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
-    <a href="#hero" class="nav-logo magnetic" data-link>
-      <span class="logo-mark">MS</span>
-      <span class="logo-text mono">Mayank Sheoran<br/><em>B.Tech · Mechanical</em></span>
-    </a>
-    <nav class="nav-links mono">
-      <a href="#about" data-link><i>A</i>Profile</a>
-      <a href="#projects" data-link><i>B</i>Build log</a>
-      <a href="#lab" data-link><i>C</i>Test bench</a>
-      <a href="#journey" data-link><i>D</i>Specs</a>
-      <a href="#contact" data-link><i>E</i>Signal</a>
+    <a href="#hero" class="nav-logo magnetic" data-link><span>SP</span></a>
+    <nav class="nav-links">
+      <a href="#intro" data-link><span data-t="About">About</span></a>
+      <a href="#work" data-link><span data-t="Builds">Builds</span></a>
+      <a href="#lab" data-link><span data-t="Lab">Lab</span></a>
+      <a href="#path" data-link><span data-t="Path">Path</span></a>
+      <a href="#contact" data-link><span data-t="Contact">Contact</span></a>
     </nav>
-    <div class="nav-status mono"><span class="pulse"></span>Open to projects &amp; internships</div>
+    <div class="nav-status mono"><span class="pulse"></span>Available for projects</div>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
   </header>
 
   <div class="mobile-menu" id="mobileMenu">
     <nav>
-      <a href="#about" data-link><i class="mono">A</i>Profile</a>
-      <a href="#projects" data-link><i class="mono">B</i>Build log</a>
-      <a href="#lab" data-link><i class="mono">C</i>Test bench</a>
-      <a href="#journey" data-link><i class="mono">D</i>Specs</a>
-      <a href="#contact" data-link><i class="mono">E</i>Signal</a>
+      <a href="#intro" data-link>About</a>
+      <a href="#work" data-link>Builds</a>
+      <a href="#lab" data-link>Lab</a>
+      <a href="#path" data-link>Path</a>
+      <a href="#contact" data-link>Contact</a>
     </nav>
-    <p class="mono">MRU · B.Tech ME · 2K26MEU01SN018</p>
+    <p class="mono">Saransh Panchal · 2K26MEU01SN001</p>
   </div>
 
   <main id="smooth">
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
-
-      <div class="hero-name">
-        <p class="mono hero-kicker"><span class="dot"></span>Portfolio / Vol. 01 — Mechanical Engineering</p>
-        <h1 aria-label="Mayank Sheoran">
-          <span class="nm-first" aria-hidden="true">Mayank</span>
-          <span class="nm-last" aria-hidden="true">SHEORAN</span>
-        </h1>
-        <p class="hero-role">Designs on paper. <em>Proves it on the bench.</em><br/>First-year engineer building machines that sense, think and react.</p>
+      <div class="hero-top mono">
+        <span class="h-tag">( Mechanical Engineer in the making )</span>
+        <span class="h-tag" id="heroClock">--:--:-- IST</span>
       </div>
 
-      <div class="hero-photo" id="heroPhotoWrap">
-        <svg class="lens-ring" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="196" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
-          <circle cx="200" cy="200" r="172" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>
-          <g id="lensTicks"></g>
-        </svg>
-        <div class="photo-glow"></div>
-        <img src="assets/img/mayank-cutout.png" alt="Mayank Sheoran" id="heroPhoto" class="ph-color" />
-        <div class="iris" id="iris" aria-hidden="true"></div>
-        <div class="ph-hud mono" aria-hidden="true">
-          <span>ƒ/<b id="fstop">22</b></span><span>ISO 100</span><span>1/250</span><span class="rec">● REC</span>
+      <h1 class="hero-name" aria-label="Saransh Panchal">
+        <span class="hn-line hn-1" aria-hidden="true">Saransh</span>
+        <span class="hn-line hn-2" aria-hidden="true">Panchal</span>
+      </h1>
+
+      <div class="hero-photo" id="heroPhoto">
+        <div class="hp-stage">
+          <div class="hp-disc"></div>
+          <svg class="hp-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="r1" cx="100" cy="100" r="96" />
+            <circle class="r2" cx="100" cy="100" r="86" />
+          </svg>
+          <div class="hp-person">
+            <div class="hp-ghost g1" aria-hidden="true"></div>
+            <div class="hp-ghost g2" aria-hidden="true"></div>
+            <img src="assets/img/saransh-cutout.webp" alt="Saransh Panchal" class="hp-img" id="hpImg" />
+            <div class="hp-strips" id="hpStrips"></div>
+            <div class="hp-scan"></div>
+          </div>
         </div>
+        <div class="hp-badge" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+            <text><textPath href="#circ">SARANSH PANCHAL ✦ MECHANICAL ✦ BUILDER ✦ </textPath></text>
+          </svg>
+          <i>↓</i>
+        </div>
+        <p class="hp-cap mono"><span>Fig. 01</span><span>Saransh, Faridabad</span></p>
       </div>
 
-      <dl class="hero-specs mono">
-        <div><dt>Institution</dt><dd>Manav Rachna University</dd></div>
-        <div><dt>Discipline</dt><dd>B.Tech — Mechanical</dd></div>
-        <div><dt>Enrolment</dt><dd>2K26MEU01SN018</dd></div>
-        <div><dt>Status</dt><dd>Sem I · Building</dd></div>
-      </dl>
-
-      <div class="hero-scroll mono">
-        <span>Scroll — spool up</span>
-        <div class="scroll-line"><i></i></div>
-      </div>
-      <div class="hero-coords mono" aria-hidden="true">
-        <span>28.45°N · 77.29°E</span><span id="heroClock">--:--:--</span>
+      <div class="hero-bottom">
+        <p class="hero-lede">
+          <span class="rl"><span>First-year at Manav Rachna,</span></span>
+          <span class="rl"><span>turning <em>textbook physics</em></span></span>
+          <span class="rl"><span>into circuits that actually move.</span></span>
+        </p>
+        <div class="hero-roll">
+          <span class="mono">Roll no.</span>
+          <b id="heroRoll">2K26MEU01SN001</b>
+        </div>
+        <div class="hero-scroll mono"><span>Scroll</span><i></i></div>
       </div>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Suck</span><b>✦</b><span>squeeze</span><b>✦</b><span>Bang</span><b>✦</b><span>blow</span><b>✦</b><span>Thrust</span><b>✦</b><span>repeat</span><b>✦</b>
-        <span>Suck</span><b>✦</b><span>squeeze</span><b>✦</b><span>Bang</span><b>✦</b><span>blow</span><b>✦</b><span>Thrust</span><b>✦</b><span>repeat</span><b>✦</b>
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Sense</span><b>✦</b><span class="o">Decide</span><b>✦</b><span>React</span><b>✦</b><span class="o">Measure</span><b>✦</b><span>Build</span><b>✦</b><span class="o">Repeat</span><b>✦</b>
+        <span>Sense</span><b>✦</b><span class="o">Decide</span><b>✦</b><span>React</span><b>✦</b><span class="o">Measure</span><b>✦</b><span>Build</span><b>✦</b><span class="o">Repeat</span><b>✦</b>
       </div>
     </div>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="about section" id="about">
-      <div class="section-head">
-        <p class="mono label">[ A — Profile ]</p>
-        <p class="mono label right">Turbofan · cutaway · fig. 01</p>
-      </div>
-      <p class="about-big" id="aboutText">
-        Mayank here. I learn machines by building small ones — <span class="serif">circuits that listen,</span> lights that answer back, apps that do the math. First semester, six working builds, and a simple rule: if it isn't tested on the bench, <span class="serif">it isn't done.</span>
-      </p>
+    <!-- ============ INTRO / ID CARD ============ -->
+    <section class="intro section" id="intro">
+      <div class="sec-tag mono"><span>01</span><span>Who's building</span></div>
 
-      <div class="stats">
-        <div class="stat"><b data-count="6">0</b><span class="mono">Working builds · Sem I</span></div>
-        <div class="stat"><b data-count="4">0</b><span class="mono">Sensor &amp; I/O types used</span></div>
-        <div class="stat"><b data-count="1">0</b><span class="mono">Android app shipped</span></div>
-        <div class="stat"><b>24/7</b><span class="mono">Tinkering mode</span></div>
+      <div class="intro-grid">
+        <div class="id-wrap">
+          <div class="id-card" id="idCard">
+            <div class="id-shine"></div>
+            <div class="id-head">
+              <span class="id-logo">MRU</span>
+              <div><b>Manav Rachna University</b><span class="mono">Student identity · Engineering</span></div>
+            </div>
+            <div class="id-body">
+              <div class="id-photo"><img src="assets/img/saransh-cutout.webp" alt="" /></div>
+              <div class="id-fields">
+                <div><span class="mono">Name</span><b>Saransh Panchal</b></div>
+                <div><span class="mono">Programme</span><b>B.Tech · Mechanical</b></div>
+                <div><span class="mono">Roll number</span><b class="id-roll">2K26MEU01SN001</b></div>
+                <div class="id-two">
+                  <div><span class="mono">Batch</span><b>2026 – 30</b></div>
+                  <div><span class="mono">Campus</span><b>Faridabad</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="id-foot">
+              <svg class="barcode" id="barcode" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <span class="mono">2K26MEU01SN001</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-copy">
+          <p class="statement" id="statement">
+            Hey — I'm Saransh. I don't trust a machine until I've built a small one myself. So in my first semester I wired up six: things that <em>listen with sound,</em> lights that <em>answer a knob,</em> and an app that does the maths. Rule of the bench: <em>untested means unfinished.</em>
+          </p>
+          <div class="facts">
+            <div class="fact"><b data-count="6">00</b><span>builds shipped<br/>in semester one</span></div>
+            <div class="fact"><b data-count="4">00</b><span>kinds of sensors<br/>&amp; I/O tamed</span></div>
+            <div class="fact"><b data-count="1">00</b><span>Android app<br/>on a real phone</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ PROJECTS ============ -->
-    <section class="projects" id="projects">
-      <div class="projects-intro">
-        <p class="mono label">[ B — Build log ]</p>
-        <h2 class="mega split-chars">Build <span class="serif">log</span></h2>
-        <p class="projects-sub">Every entry here was wired, flashed and tested by hand. Open one to see the footage, the logic and the parts list.</p>
-        <p class="mono hint">Keep scrolling →</p>
+    <!-- ============ WORK: stacked cards ============ -->
+    <section class="work" id="work">
+      <div class="work-head section">
+        <div class="sec-tag mono"><span>02</span><span>Selected builds</span></div>
+        <h2 class="big-title" data-split>Things I <em>made</em><br/>work.</h2>
+        <p class="work-sub">Every one wired, flashed and tested by hand. Tap a build to see the footage, the logic and the parts.</p>
       </div>
-      <div class="projects-pin">
-        <div class="projects-track" id="projectsTrack"></div>
-      </div>
+      <div class="stack" id="stack"></div>
     </section>
 
     <!-- ============ LAB ============ -->
     <section class="lab section" id="lab">
-      <div class="section-head">
-        <p class="mono label">[ C — Test bench ]</p>
-        <p class="mono label right">Interactive · live logic</p>
-      </div>
-      <h2 class="mega split-chars">Test <span class="serif">bench</span></h2>
-      <p class="lab-sub">Same logic as the real hardware, running right here in your browser. Move the object, turn the knobs, punch in numbers — watch the system respond.</p>
+      <div class="sec-tag mono"><span>03</span><span>Live lab</span></div>
+      <h2 class="big-title" data-split>Play with <em>the</em><br/>logic.</h2>
+      <p class="lab-sub">Same code paths as the real hardware, running in your browser. Drag the object, twist the knobs, punch in numbers.</p>
 
       <div class="pipeline">
         <svg class="pipe-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path id="pipePath" d="M0 60 H1000" /></svg>
-        <div class="pipe-node"><i class="mono">Input</i><b>Detect</b><span>Echo timing, knob voltage, a digital trigger</span></div>
-        <div class="pipe-node"><i class="mono">Logic</i><b>Decide</b><span>The UNO reads, scales and compares — thousands of times a second</span></div>
-        <div class="pipe-node"><i class="mono">Output</i><b>Respond</b><span>Light, brightness, serial data, a number on a screen</span></div>
+        <div class="pipe-node"><i class="mono">01 · Input</i><b>Sense</b><span>Echo timing, knob voltage, a digital trigger</span></div>
+        <div class="pipe-node"><i class="mono">02 · Logic</i><b>Think</b><span>The UNO reads, scales and compares — thousands of times a second</span></div>
+        <div class="pipe-node"><i class="mono">03 · Output</i><b>Act</b><span>Light, brightness, serial data, a number on a screen</span></div>
       </div>
 
       <div class="lab-grid">
@@ -227,67 +254,55 @@
       </div>
     </section>
 
-    <!-- ============ JOURNEY ============ -->
-    <section class="journey section" id="journey">
-      <div class="section-head">
-        <p class="mono label">[ D — Specs ]</p>
-        <p class="mono label right">Data plate</p>
+    <!-- ============ PATH: skills + timeline ============ -->
+    <section class="path" id="path">
+      <div class="section">
+        <div class="sec-tag mono"><span>04</span><span>Toolkit &amp; path</span></div>
+        <h2 class="big-title" data-split>What's in<br/><em>the</em> toolbox.</h2>
       </div>
 
-      <div class="journey-grid">
-        <div class="edu-card tilt">
-          <div class="edu-top mono"><span>DATA PLATE · ACADEMIC</span><span>Since 2026</span></div>
-          <h3>Manav Rachna<br/><span class="serif">University</span></h3>
-          <p class="edu-prog">B.Tech in<br/><b>Mechanical Engineering</b></p>
-          <div class="edu-id mono">
-            <div><span>Enrolment no.</span><b>2K26MEU01SN018</b></div>
-            <div><span>Stage</span><b>Semester I</b></div>
-            <div><span>Based in</span><b>Faridabad, HR</b></div>
-          </div>
-          <svg class="edu-gear" viewBox="0 0 100 100" aria-hidden="true"><use href="#fanIcon"/></svg>
-        </div>
-
-        <div class="skills">
-          <p class="mono label">Capabilities</p>
-          <ul class="skill-list">
-            <li><span>Arduino UNO</span><i class="mono">Control</i></li>
-            <li><span>C / C++ sketches</span><i class="mono">Firmware</i></li>
-            <li><span>Ultrasonic ranging</span><i class="mono">Sensing</i></li>
-            <li><span>ADC, PWM &amp; digital I/O</span><i class="mono">Signals</i></li>
-            <li><span>Circuit prototyping</span><i class="mono">Breadboard</i></li>
-            <li><span>Serial monitoring</span><i class="mono">Debug</i></li>
-            <li><span>MIT App Inventor</span><i class="mono">Android</i></li>
-            <li><span>Engineering mechanics</span><i class="mono">Learning now</i></li>
-          </ul>
-        </div>
+      <div class="belts">
+        <div class="belt"><div class="belt-track">
+          <span>Arduino UNO</span><span class="o">C / C++</span><span>Ultrasonic ranging</span><span class="o">PWM &amp; ADC</span><span>Breadboarding</span><span class="o">Serial debug</span>
+          <span>Arduino UNO</span><span class="o">C / C++</span><span>Ultrasonic ranging</span><span class="o">PWM &amp; ADC</span><span>Breadboarding</span><span class="o">Serial debug</span>
+        </div></div>
+        <div class="belt rev"><div class="belt-track">
+          <span class="o">MIT App Inventor</span><span>Digital I/O</span><span class="o">Engineering mechanics</span><span>Sensor modules</span><span class="o">Circuit logic</span><span>Prototyping</span>
+          <span class="o">MIT App Inventor</span><span>Digital I/O</span><span class="o">Engineering mechanics</span><span>Sensor modules</span><span class="o">Circuit logic</span><span>Prototyping</span>
+        </div></div>
       </div>
 
-      <div class="timeline">
-        <div class="tl-line"><span></span></div>
-        <div class="tl-item"><i class="mono">T+0</i><b>Ignition</b><p>Joined B.Tech Mechanical at Manav Rachna University, 2026.</p></div>
-        <div class="tl-item"><i class="mono">T+1</i><b>Analog world</b><p>Knobs, voltages and PWM — making LEDs fade and bars climb.</p></div>
-        <div class="tl-item"><i class="mono">T+2</i><b>Seeing with sound</b><p>HC-SR04 rangefinding and an alarm with an adjustable trigger.</p></div>
-        <div class="tl-item"><i class="mono">T+3</i><b>Shipped an app</b><p>A four-function calculator for Android in App Inventor.</p></div>
-        <div class="tl-item future"><i class="mono">T+∞</i><b>Full thrust</b><p>Motors, mechanisms, CAD and bigger machines next.</p></div>
+      <div class="section">
+        <div class="tl" id="tl">
+          <div class="tl-line"><span></span></div>
+          <div class="tl-item"><div class="tl-card"><i class="mono">Chapter 01</i><b>Day one</b><p>Walked into B.Tech Mechanical at Manav Rachna University, 2026 — roll 2K26MEU01SN001.</p></div></div>
+          <div class="tl-item"><div class="tl-card"><i class="mono">Chapter 02</i><b>Going analog</b><p>Knobs, voltages and PWM — making LEDs fade and light bars climb.</p></div></div>
+          <div class="tl-item"><div class="tl-card"><i class="mono">Chapter 03</i><b>Seeing with sound</b><p>HC-SR04 rangefinding, then an alarm with a trigger you dial in by hand.</p></div></div>
+          <div class="tl-item"><div class="tl-card"><i class="mono">Chapter 04</i><b>Shipped an app</b><p>A four-function Android calculator, built from logic blocks.</p></div></div>
+          <div class="tl-item future"><div class="tl-card"><i class="mono">Next chapter</i><b>Bigger machines</b><p>Motors, mechanisms, CAD — and things that move under their own power.</p></div></div>
+        </div>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact">
-      <p class="mono label">[ E — Signal ]</p>
+      <div class="sec-tag mono"><span>05</span><span>Say hello</span></div>
       <h2 class="contact-big">
-        <span class="line"><span>Got an idea?</span></span>
-        <span class="line"><span>Let's make it</span></span>
-        <span class="line"><span><span class="serif">spin.</span></span></span>
+        <span class="cb-line"><span class="fillable">Got an idea?</span></span>
+        <span class="cb-line"><span class="fillable">Let's <em>build</em></span></span>
+        <span class="cb-line"><span class="fillable">it together.</span></span>
       </h2>
       <div class="contact-row" id="contactLinks"></div>
       <a href="#contact" class="cta magnetic" id="contactCta"><span>Start a build</span><i>↗</i></a>
     </section>
 
-    <footer class="footer mono">
-      <span>© <span id="year">2026</span> Mayank Sheoran</span>
-      <span>Built like a machine — tested like one too</span>
-      <a href="#hero" data-link>Return to intake ↑</a>
+    <footer class="footer">
+      <div class="foot-name" aria-hidden="true">Saransh Panchal</div>
+      <div class="foot-row mono">
+        <span>© <span id="year">2026</span> Saransh Panchal</span>
+        <span>2K26MEU01SN001 · MRU</span>
+        <a href="#hero" data-link>Back to top ↑</a>
+      </div>
     </footer>
   </main>
 
@@ -298,17 +313,6 @@
       <div class="modal-content" id="modalContent"></div>
     </div>
   </div>
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="fanIcon" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.2"/>
-      <circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/>
-      <g fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M50 41 C 56 28, 70 18, 80 14"/><path d="M59 50 C 72 56, 82 70, 86 80"/><path d="M50 59 C 44 72, 30 82, 20 86"/><path d="M41 50 C 28 44, 18 30, 14 20"/>
-        <path d="M56 43 C 68 36, 82 34, 92 36"/><path d="M57 56 C 64 68, 66 82, 64 92"/><path d="M44 57 C 32 64, 18 66, 8 64"/><path d="M43 44 C 36 32, 34 18, 36 8"/>
-      </g>
-    </symbol>
-  </svg>
 
   <script src="libs/three.min.js"></script>
   <script src="libs/gsap.min.js"></script>
